@@ -1,0 +1,21 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "latest-ai-development using crewAI"
+authors = [{ name = "João Oliveira", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "asgiref>=3.11.0",
+    "crewai[tools]==1.6.1",
+    "fastapi>=0.124.0",
+    "litellm>=1.80.7",
+    "taskipy>=1.14.1",
+    "uvicorn>=0.38.0",
+]
+
+[tool.taskipy.tasks]
+start = "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+
+
+[tool.crewai]
+type = "crew"
